@@ -39,6 +39,25 @@ copy `custom_components/xmr_wallet_rpc/` into Home Assistant's
 |-------|-------------|
 | [Wallet setup](docs/wallet-setup.md) | RPC endpoints, sensor attributes, reconfiguration and repairs |
 
+## Nix
+
+The flake packages the integration for NixOS. Add it to
+`services.home-assistant.customComponents`:
+
+```nix
+{
+  inputs.xmr-wallet-rpc.url = "github:pschmitt/homeassistant-xmr-wallet-rpc";
+
+  # in a NixOS module
+  services.home-assistant.customComponents = [
+    inputs.xmr-wallet-rpc.packages.${pkgs.stdenv.hostPlatform.system}.xmr_wallet_rpc
+  ];
+}
+```
+
+Or apply `inputs.xmr-wallet-rpc.overlays.default` and use
+`pkgs.home-assistant-custom-components.xmr_wallet_rpc`.
+
 ## License
 
 [GPL-3.0-or-later](LICENSE).
